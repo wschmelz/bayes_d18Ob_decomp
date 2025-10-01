@@ -12,4 +12,4 @@ This repository contains the code used to reproduce the results presented in
 The scripts here implement:
 
 - A **Bayesian hierarchical model** of global and basin-specific deep-sea temperature from a global Mg/Ca dataset (Supporting Information, Text S1).  
-- A **numerical decomposition** isolating the δ¹⁸O\(_{sw}\), temperature, ice volume, and barystatic sea level signals from δ¹⁸O\(_b\) (Supporting Information, Text S2). 
+- A **numerical decomposition** isolating the δ¹⁸O_{sw}, temperature, ice volume, and barystatic sea level signals from δ¹⁸O_b (Supporting Information, Text S2). 
