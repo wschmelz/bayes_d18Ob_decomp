@@ -113,7 +113,7 @@ glob_ID1 = 0
 glob_ID2 = 0
 
 guess_orig = numpy.array([1.,10000.,1.,2000.,1.,100.,1.,1.e-4,1.e-1,1.e-6,1.e-1,1.e-6,1.])
-guess_orig = numpy.array([3.9295583666e+00, 2.0000000000e+03, 3.0287077351e+00, 2.0000000000e+03, 1.2888086436e+00, 1.0000000000e+02, 2.2967743127e+00, 2.8551897594e-04, 1.6835450851e+00, 0.0000000000e+00, 1.7290533277e+00, 0.0000000000e+00, 8.9182657835e-01])
+guess_orig = numpy.array([7.0863904373e+00, 2.0000000001e+03, 3.6236512988e+00, 2.0000000000e+03, 1.4108358950e+00, 1.0000000000e+02, 2.3617268231e-03, 3.2958299720e-04, 1.9161303247e+00, 0.0000000000e+00, 1.7510032406e+00, 0.0000000000e+00, 8.8240463944e-01])
 
 f_ev_iters = 10000
 MCMC_iters = 10
@@ -121,3 +121,9 @@ stepsize_divisor=20
 new_dt =  100.
 
 GSGPR_00_Global_20241229_1348.GP_GloRegLoc(data_series,reg_names,loc_names,guess_orig,f_ev_iters,MCMC_iters,stepsize_divisor,new_dt,2)
+
+pacific = numpy.loadtxt("output_GR.txt", delimiter=',')
+pacific = pacific[(pacific[:,1] == 1) & (pacific[:,2] == 1)]
+age_kyr = numpy.arange(pacific[0,0], pacific[-1,0] + 50., 50.)
+pacific_50kyr = numpy.column_stack((age_kyr, numpy.ones(len(age_kyr)), numpy.ones(len(age_kyr)), numpy.interp(age_kyr, pacific[:,0], pacific[:,3]), numpy.interp(age_kyr, pacific[:,0], pacific[:,4])))
+numpy.savetxt("01_GP_MgCa_Pacific_DST.csv", pacific_50kyr, fmt='%0.4f', delimiter=',')
